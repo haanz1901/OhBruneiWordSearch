@@ -1,0 +1,208 @@
+!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#10243b">
+<title>OH Brunei Word Search</title>
+<style>
+:root{--navy:#10243b;--navy2:#183653;--teal:#20b8a6;--teal2:#d9f7f2;--ink:#17283b;--muted:#6d7d8d;--paper:#f4f7fa;--white:#fff;--line:#e4ebf1;--gold:#ffc857}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:680px;min-height:100vh;margin:auto;padding:18px 16px 32px}
+.top{display:flex;align-items:center;justify-content:space-between;color:white;background:linear-gradient(135deg,var(--navy),var(--navy2));padding:18px;border-radius:20px;box-shadow:0 8px 24px #10243b22}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--teal);display:grid;place-items:center;color:var(--navy);font-weight:900;font-size:19px}
+h1{font-size:18px;margin:0;letter-spacing:.2px}.sub{font-size:12px;color:#c6d5e2;margin-top:3px}
+.scorebox{text-align:right}.scorebox strong{font-size:20px;display:block}.scorebox span{font-size:11px;color:#c6d5e2}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:15px;box-shadow:0 4px 15px #10243b08}
+.welcome{text-align:center;padding:25px 18px}.welcome .big{font-size:48px;margin-bottom:8px}.welcome h2{margin:4px 0 8px;color:var(--navy);font-size:23px}.welcome p{color:var(--muted);line-height:1.55;font-size:14px;margin:0 auto 18px;max-width:430px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px}
+select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
+.btn{border:0;border-radius:12px;padding:13px 16px;font-weight:800}
+.primary{background:var(--teal);color:#082b32}.secondary{background:#eaf0f5;color:var(--navy)}.dark{background:var(--navy);color:white}
+.btn:active{transform:scale(.98)}
+.full{width:100%;margin-top:14px}
+.hidden{display:none!important}
+.gamehead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{background:var(--teal2);color:#08796e;padding:6px 10px;border-radius:30px;font-size:11px;font-weight:800}
+.progress{height:8px;background:#eaf0f5;border-radius:20px;overflow:hidden;margin-top:12px}.bar{height:100%;background:var(--teal);width:0%;transition:width .2s}
+.gridwrap{padding:10px;margin-top:13px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;touch-action:none;user-select:none}
+.cell{aspect-ratio:1;border:1px solid #e4ebf1;background:#f8fafc;border-radius:7px;display:grid;place-items:center;font-weight:850;font-size:clamp(13px,4vw,19px);color:var(--navy);padding:0;touch-action:none}
+.cell.selected{background:#b8eee6;border-color:#20b8a6}
+.cell.found{background:#20b8a6;color:#062f31;border-color:#20b8a6}
+.cell.hint{outline:3px solid var(--gold);outline-offset:-3px}
+.wordhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.wordhead h3{font-size:15px;margin:0;color:var(--navy)}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.word{padding:8px 11px;border-radius:30px;background:#f0f4f7;color:#31485e;font-size:13px;font-weight:750;letter-spacing:.4px}
+.word.done{text-decoration:line-through;background:var(--teal2);color:#08796e}
+.actions{display:flex;gap:8px;margin-top:13px}.actions button{flex:1}
+.note{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0}
+.message{font-size:13px;color:#08796e;font-weight:700;min-height:19px;margin-top:8px;text-align:center}
+.footer{text-align:center;color:#94a2ae;font-size:11px;margin:18px 0}
+.modal{position:fixed;inset:0;background:#081827aa;display:grid;place-items:center;padding:20px;z-index:5}
+.modalbox{background:white;border-radius:20px;padding:25px;max-width:380px;width:100%;text-align:center}
+.modalbox h2{color:var(--navy);margin:5px 0}.modalbox p{color:var(--muted);font-size:14px;line-height:1.5}
+@media(min-width:560px){.app{padding-top:28px}.grid{gap:6px}.cell{border-radius:9px}}
+</style>
+  
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#1b2a41">
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Offline support ready"))
+      .catch(error => console.log("Service worker error:", error));
+  });
+}
+</script>
+
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">OH</div><div><h1>OH Brunei Word Search</h1><div class="sub">Cari perkataan, kenali Brunei</div></div></div>
+    <div class="scorebox"><strong id="score">0</strong><span>MATA</span></div>
+  </header>
+
+  <section id="home" class="panel welcome">
+    <div class="big">🔎</div>
+    <h2>Jom Cari Perkataan!</h2>
+    <p>Cari semua perkataan tersembunyi dalam kotak huruf. Pilih huruf mengikut arah mendatar, menegak atau menyerong.</p>
+    <div class="controls">
+      <div><label for="category">KATEGORI</label><select id="category"><option value="Brunei">Brunei</option><option value="Alam">Alam</option><option value="Kehidupan">Kehidupan</option></select></div>
+      <div><label for="level">TAHAP</label><select id="level"><option value="Mudah">Mudah</option><option value="Sederhana">Sederhana</option><option value="Sukar">Sukar</option></select></div>
+    </div>
+    <button class="btn primary full" id="start">MULA BERMAIN</button>
+    <p class="note" id="saved">Permainan boleh dimainkan tanpa internet.</p>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="panel">
+      <div class="gamehead"><div><strong id="roundTitle">Brunei · Mudah</strong><div class="sub" style="color:#6d7d8d" id="roundInfo">Cari perkataan di bawah</div></div><span class="pill" id="count">0 / 0</span></div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+    </div>
+    <div class="panel gridwrap"><div class="grid" id="grid" aria-label="Kotak carian perkataan"></div><div class="message" id="message" aria-live="polite"></div></div>
+    <div class="panel">
+      <div class="wordhead"><h3>PERKATAAN</h3><span class="sub" style="color:#6d7d8d">Cari semuanya</span></div>
+      <div class="words" id="words"></div>
+      <div class="actions"><button class="btn secondary" id="hint">PETUNJUK</button><button class="btn secondary" id="clear">PADAM PILIHAN</button></div>
+      <div class="actions"><button class="btn dark" id="new">PUZZLE BARU</button><button class="btn secondary" id="homeBtn">MENU</button></div>
+    </div>
+  </section>
+  <div class="footer">OH Brunei Word Search · Versi 1.0 · Main secara offline</div>
+</div>
+<div id="winModal" class="modal hidden"><div class="modalbox"><div style="font-size:44px">🏆</div><h2>Tahniah!</h2><p id="winText">Semua perkataan berjaya dijumpai.</p><button class="btn primary full" id="next">MAIN LAGI</button><button class="btn secondary full" id="closeWin">KEMBALI KE MENU</button></div></div>
+
+<script>
+(() => {
+const BANK = {
+ Brunei: {
+  Mudah:["BRUNEI","BANDAR","TUTONG","TEMBURONG","KAMPONG","SULTAN"],
+  Sederhana:["MUARA","BELAIT","KAMPONGAYER","ISTANA","MASJID","BORNEO"],
+  Sukar:["DARUSSALAM","JERUDONG","SERIA","KUALABELAIT","GADONG","TASEK"]
+ },
+ Alam: {
+  Mudah:["KUCING","POKOK","SUNGAI","BURUNG","BUNGA","IKAN"],
+  Sederhana:["RUSA","MONYET","PANTAI","HUTAN","KUPU","GAJAH"],
+  Sukar:["BEKANTAN","ENGGANG","ORANGUTAN","BAKAWALI","BAKAU","KELIPKELIP"]
+ },
+ Kehidupan: {
+  Mudah:["NASI","SUSU","BUKU","RUMAH","IBU","AYAH"],
+  Sederhana:["AMBUIYAT","KELUARGA","SEKOLAH","KOPI","ROTI","PASAR"],
+  Sukar:["KUIHMOR","PENYIRAM","KENDURI","SEJAHTERA","PERAHU","KAINSONGKET"]
+ }
+};
+const SIZE=12, $=id=>document.getElementById(id);
+let board=[], placements=[], found=new Set(), score=Number(localStorage.getItem("ohws_score")||0), currentWords=[], selection=[], pointerDown=false, hintIndex=0, category="Brunei", level="Mudah";
+$("score").textContent=score;
+$("saved").textContent="Rekod mata disimpan pada telefon ini. Mata terkumpul: "+score;
+const dirs=[[0,1],[1,0],[0,-1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function makePuzzle(){
+ category=$("category").value;level=$("level").value;
+ currentWords=shuffle(BANK[category][level]).slice(0,6);
+ board=Array.from({length:SIZE},()=>Array(SIZE).fill(""));
+ placements=[];
+ currentWords.forEach(word=>{
+  let placed=false, attempts=0;
+  while(!placed&&attempts++<500){
+   const [dr,dc]=dirs[Math.floor(Math.random()*dirs.length)];
+   const r=Math.floor(Math.random()*SIZE),c=Math.floor(Math.random()*SIZE);
+   const er=r+dr*(word.length-1),ec=c+dc*(word.length-1);
+   if(er<0||er>=SIZE||ec<0||ec>=SIZE)continue;
+   let ok=true;
+   for(let i=0;i<word.length;i++){let x=board[r+dr*i][c+dc*i];if(x&&x!==word[i]){ok=false;break;}}
+   if(!ok)continue;
+   const cells=[];for(let i=0;i<word.length;i++){let rr=r+dr*i,cc=c+dc*i;board[rr][cc]=word[i];cells.push(rr*SIZE+cc);}
+   placements.push({word,cells});placed=true;
+  }
+ });
+ for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++)if(!board[r][c])board[r][c]="ABCDEFGHIJKLMNOPQRSTUVWXYZ"[Math.floor(Math.random()*26)];
+ found.clear();selection=[];hintIndex=0;
+ $("roundTitle").textContent=category+" · "+level;
+ $("roundInfo").textContent="Pilih huruf pertama, kemudian huruf terakhir";
+ $("message").textContent="";
+ render();
+}
+function render(){
+ const grid=$("grid");grid.innerHTML="";
+ for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++){
+  const idx=r*SIZE+c,cell=document.createElement("button");cell.type="button";cell.className="cell";cell.textContent=board[r][c];cell.dataset.index=idx;cell.setAttribute("aria-label",board[r][c]);
+  if(selection.includes(idx))cell.classList.add("selected");
+  if(placements.some(p=>found.has(p.word)&&p.cells.includes(idx)))cell.classList.add("found");
+  grid.appendChild(cell);
+ }
+ $("words").innerHTML="";
+ currentWords.forEach(w=>{const el=document.createElement("span");el.className="word"+(found.has(w)?" done":"");el.textContent=w;$("words").appendChild(el);});
+ $("count").textContent=found.size+" / "+currentWords.length;
+ $("bar").style.width=(found.size/currentWords.length*100)+"%";
+}
+function getIndex(e){const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.classList.contains("cell")?Number(el.dataset.index):null;}
+function lineBetween(a,b){
+ const ar=Math.floor(a/SIZE),ac=a%SIZE,br=Math.floor(b/SIZE),bc=b%SIZE,dr=br-ar,dc=bc-ac;
+ if(dr===0&&dc===0)return [a];
+ if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc)))return [];
+ const sr=Math.sign(dr),sc=Math.sign(dc),n=Math.max(Math.abs(dr),Math.abs(dc)),out=[];
+ for(let i=0;i<=n;i++)out.push((ar+sr*i)*SIZE+(ac+sc*i));
+ return out;
+}
+function finishSelection(){
+ if(selection.length<2){selection=[];render();return;}
+ const str=selection.map(i=>board[Math.floor(i/SIZE)][i%SIZE]).join("");
+ const rev=str.split("").reverse().join("");
+ const match=currentWords.find(w=>!found.has(w)&&(w===str||w===rev));
+ if(match){
+  found.add(match);score+=10;localStorage.setItem("ohws_score",score);$("score").textContent=score;
+  $("message").textContent="Bagus! "+match+" dijumpai. +10 mata";
+  render();
+  if(found.size===currentWords.length){score+=20;localStorage.setItem("ohws_score",score);$("score").textContent=score;$("winText").textContent="Anda menemui semua "+currentWords.length+" perkataan dan mendapat bonus 20 mata!";setTimeout(()=>$("winModal").classList.remove("hidden"),350);}
+ }else{$("message").textContent="Belum tepat. Cuba lagi!";selection=[];render();}
+}
+$("grid").addEventListener("pointerdown",e=>{const idx=getIndex(e);if(idx===null)return;e.preventDefault();pointerDown=true;selection=[idx];$("message").textContent="";render();});
+$("grid").addEventListener("pointermove",e=>{if(!pointerDown)return;const idx=getIndex(e);if(idx===null)return;const line=lineBetween(selection[0],idx);if(line.length){selection=line;render();}});
+window.addEventListener("pointerup",()=>{if(pointerDown){pointerDown=false;finishSelection();}});
+$("start").onclick=()=>{$("home").classList.add("hidden");$("game").classList.remove("hidden");makePuzzle();};
+$("clear").onclick=()=>{selection=[];$("message").textContent="Pilihan dipadam.";render();};
+$("hint").onclick=()=>{
+ const remaining=placements.filter(p=>!found.has(p.word));if(!remaining.length)return;
+ const p=remaining[hintIndex%remaining.length];hintIndex++;
+ selection=[p.cells[0],p.cells[p.cells.length-1]];render();
+ $("message").textContent="Petunjuk: perkataan "+p.word+" diserlahkan. Pilih dua hujungnya.";
+ setTimeout(()=>{selection=[];render();},1800);
+};
+$("new").onclick=makePuzzle;
+$("homeBtn").onclick=()=>{$("game").classList.add("hidden");$("home").classList.remove("hidden");$("saved").textContent="Rekod mata disimpan pada telefon ini. Mata terkumpul: "+score;};
+$("next").onclick=()=>{$("winModal").classList.add("hidden");makePuzzle();};
+$("closeWin").onclick=()=>{$("winModal").classList.add("hidden");$("game").classList.add("hidden");$("home").classList.remove("hidden");};
+})();
+</script>
+</body>
+</html>
