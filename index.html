@@ -8,7 +8,208 @@
 <style>
 :root{--navy:#10243b;--navy2:#183653;--teal:#20b8a6;--teal2:#d9f7f2;--ink:#17283b;--muted:#6d7d8d;--paper:#f4f7fa;--white:#fff;--line:#e4ebf1;--gold:#ffc857}
 *{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#10243b">
+<title>OH Brunei Word Search · Versi 1.6</title>
+<style>
+:root{--navy:#10243b;--navy2:#183653;--teal:#9bd8ff;--teal2:#dff2ff;--ink:#17283b;--muted:#6d7d8d;--paper:#f4f7fa;--white:#fff;--line:#e4ebf1;--gold:#ffc857}
+*{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:680px;min-height:100vh;margin:auto;padding:18px 16px 32px}
+.top{display:flex;align-items:center;justify-content:space-between;color:white;background:linear-gradient(135deg,var(--navy),var(--navy2));padding:18px;border-radius:20px;box-shadow:0 8px 24px #10243b22}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--teal);display:grid;place-items:center;color:var(--navy);font-weight:900;font-size:19px}
+h1{font-size:18px;margin:0;letter-spacing:.2px}.sub{font-size:12px;color:#c6d5e2;margin-top:3px}
+.scorebox{text-align:right}.scorebox strong{font-size:20px;display:block}.scorebox span{font-size:11px;color:#c6d5e2}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:15px;box-shadow:0 4px 15px #10243b08}
+.welcome{text-align:center;padding:25px 18px}.welcome .big{font-size:48px;margin-bottom:8px}.welcome h2{margin:4px 0 8px;color:var(--navy);font-size:23px}.welcome p{color:var(--muted);line-height:1.55;font-size:14px;margin:0 auto 18px;max-width:430px}
+.intro-tips{display:grid;gap:6px;text-align:left;background:#eef8ff;border:1px solid #d7edff;border-radius:13px;padding:12px;margin:0 auto 14px;max-width:440px;color:#29445e;font-size:12px;line-height:1.45}.intro-tips strong{color:var(--navy);font-size:13px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px}
+select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
+.btn{border:0;border-radius:12px;padding:13px 16px;font-weight:800}
+.primary{background:var(--teal);color:#082b32}.secondary{background:#eaf0f5;color:var(--navy)}.dark{background:var(--navy);color:white}
+.btn:active{transform:scale(.98)}
+.full{width:100%;margin-top:14px}
+.hidden{display:none!important}
+.gamehead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{background:var(--teal2);color:#08796e;padding:6px 10px;border-radius:30px;font-size:11px;font-weight:800}
+.progress{height:8px;background:#eaf0f5;border-radius:20px;overflow:hidden;margin-top:12px}.bar{height:100%;background:var(--teal);width:0%;transition:width .2s}
+.gridwrap{padding:16px;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;touch-action:none;user-select:none;width:100%;max-width:620px;margin:0 auto}
+.cell{aspect-ratio:1;border:1px solid #e4ebf1;background:#f8fafc;border-radius:7px;display:grid;place-items:center;font-weight:850;font-size:clamp(15px,4.7vw,22px);color:var(--navy);padding:0;touch-action:none}
+.cell.selected{background:#b8eee6;border-color:#20b8a6}
+.cell.found{background:#a9dcff;color:#10243b;border-color:#62b9f5;box-shadow:inset 0 0 0 1px #62b9f5}
+.cell.hint{outline:3px solid var(--gold);outline-offset:-3px}
+.wordhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.wordhead h3{font-size:15px;margin:0;color:var(--navy)}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.word{padding:8px 11px;border-radius:30px;background:#f0f4f7;color:#31485e;font-size:13px;font-weight:750;letter-spacing:.4px}
+.word.done{text-decoration:line-through;background:var(--teal2);color:#08796e}
+.actions{display:flex;gap:8px;margin-top:13px}.actions button{flex:1}
+.note{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0}
+.message{font-size:13px;color:#08796e;font-weight:700;min-height:19px;margin-top:8px;text-align:center}
+.footer{text-align:center;color:#94a2ae;font-size:11px;margin:18px 0}
+.modal{position:fixed;inset:0;background:#081827aa;display:grid;place-items:center;padding:20px;z-index:5}
+.modalbox{background:white;border-radius:20px;padding:25px;max-width:380px;width:100%;text-align:center}
+.modalbox h2{color:var(--navy);margin:5px 0}.modalbox p{color:var(--muted);font-size:14px;line-height:1.5}
+@media(min-width:560px){.app{padding-top:28px}.grid{gap:7px}.cell{border-radius:9px}}
+
+/* v1.3 improvements */
+.app{max-width:900px;padding:10px 10px 24px}
+.gridwrap{padding:8px;margin-top:6px}
+.grid{max-width:850px;gap:3px;grid-template-columns:repeat(14,minmax(0,1fr))}
+.cell{font-size:clamp(17px,5.1vw,27px);border-radius:5px}
+.wordhead{margin-bottom:8px}.scoreline{font-size:12px;color:var(--muted)}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;text-align:left;background:#f5f9fc;border-radius:13px;padding:12px;margin:0 auto 14px;max-width:440px}
+.settings select{padding:9px}.toggle{display:flex;align-items:center;gap:7px;margin:0;color:#29445e;font-size:12px}.toggle input{width:17px;height:17px;accent-color:#1688c9}
+body.eye-mode{--paper:#e9f0e9;--ink:#243329}.eye-mode .cell{background:#f0f5ec;color:#26372c;border-color:#d4dfd0}.eye-mode .panel{background:#fbfdf8}
+.grid.blue .cell{background:#eaf6ff}.grid.mint .cell{background:#e9f7ef}.grid.lavender .cell{background:#f1edff}.grid.peach .cell{background:#fff0e7}.grid.cream .cell{background:#fff8df}
+.grid .cell.found{background:#a9dcff!important;color:#10243b!important;border-color:#62b9f5!important}
+@media(min-width:560px){.app{padding-top:12px}.grid{gap:5px}.cell{border-radius:7px}}
+.game-controls{position:relative;isolation:isolate}
+.game-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;position:relative;z-index:2}
+.game-toolbar .toggle{margin:0;min-height:42px}
+.game-toolbar button{flex:0 0 auto;min-height:42px;touch-action:manipulation}
+.actions button{touch-action:manipulation;position:relative;z-index:2}
+#grid{position:relative;z-index:1;touch-action:none;pointer-events:auto}
+.cell{pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.game-toolbar{z-index:5}
+#reloadPuzzle{position:static;z-index:2;pointer-events:auto;white-space:nowrap;box-shadow:0 3px 10px #10243b18}
+.cell,.cell:focus,.cell:active{appearance:none;-webkit-appearance:none;color:#10243b!important;-webkit-text-fill-color:#10243b!important;font-family:inherit;}
+.cell.found,.cell.found:focus,.cell.found:active{color:#10243b!important;-webkit-text-fill-color:#10243b!important}
+.volume{display:block;width:100%;accent-color:#1688c9;min-height:24px;margin-top:3px}
+.volume-label{font-size:10px;margin:5px 0 0}
+.sound-controls{min-width:0;flex:1}
+.game-toolbar{align-items:center;flex-wrap:wrap}
+@media(max-width:560px){.game-toolbar{gap:8px}.game-toolbar .sound-controls{flex:1 1 145px}.game-toolbar #reloadPuzzle{flex:0 0 auto;min-height:42px;padding:10px 12px}}
+@media(max-width:380px){.game-toolbar{align-items:stretch}.game-toolbar #reloadPuzzle{width:100%}}
+
+</style>
+</head>
+<body>
+<div class="app">
+
+
+  <section id="home" class="panel welcome">
+    <div class="big">🔎</div>
+    <h2>Selamat Datang ke OH Brunei!</h2>
+    <p>Permainan cari kata untuk meneroka Brunei. Pilih kategori dan tahap, kemudian cari semua perkataan tersembunyi secara mendatar, menegak atau menyerong.</p>
+    <div class="intro-tips"><strong>🎯 Cara bermain</strong><span>1. Pilih kategori dan tahap.</span><span>2. Sentuh huruf pertama, kemudian seret ke huruf terakhir.</span><span>3. Setiap perkataan memberi 10 mata. Selesaikan puzzle untuk bonus 20 mata!</span></div>
+    <div class="settings">
+      <div><label for="boardColor">WARNA PAPAN</label><select id="boardColor"><option value="blue">Biru lembut</option><option value="mint">Hijau mint</option><option value="lavender">Lavender</option><option value="peach">Peach</option><option value="cream">Krim</option></select></div>
+      <label class="toggle"><input type="checkbox" id="eyeMode"> Mod perlindungan mata</label>
+      <div><label class="toggle"><input type="checkbox" id="calmSound"> Muzik tenang</label><label class="volume-label" for="musicVolume">VOLUM MUZIK</label><input id="musicVolume" class="volume" type="range" min="0" max="100" value="100" aria-label="Volum muzik"></div>
+    </div>
+    <div class="controls">
+      <div><label for="category">KATEGORI</label><select id="category"><option value="Brunei">Brunei</option><option value="Alam">Alam</option><option value="Kehidupan">Kehidupan</option><option value="Sayur-sayuran">Sayur-sayuran</option><option value="Makanan Brunei">Makanan Brunei</option><option value="Pekerjaan">Pekerjaan</option><option value="Daerah Brunei">Daerah Brunei</option><option value="Masjid Brunei">Masjid Brunei</option><option value="Buah-buahan">Buah-buahan</option><option value="Haiwan">Haiwan</option><option value="Budaya Brunei">Budaya Brunei</option><option value="Sukan">Sukan</option><option value="Pengangkutan">Pengangkutan</option><option value="Sekolah">Sekolah</option><option value="Rumah">Rumah</option><option value="Laut dan Sungai">Laut dan Sungai</option><option value="Pakaian">Pakaian</option><option value="Alat dan Teknologi">Alat dan Teknologi</option></select></div>
+      <div><label for="level">TAHAP</label><select id="level"><option value="Mudah">Mudah</option><option value="Sederhana">Sederhana</option><option value="Sukar">Sukar</option></select></div>
+    </div>
+    <button class="btn primary full" id="start">MULA BERMAIN</button>
+    <p class="note" id="saved">Permainan boleh dimainkan tanpa internet.</p>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="panel gridwrap"><div class="grid" id="grid" aria-label="Kotak carian perkataan"></div></div>
+    <div class="panel game-controls">
+      <div class="game-toolbar"><div class="sound-controls"><label class="toggle"><input type="checkbox" id="gameCalmSound"> Muzik tenang <span id="soundStatus">OFF</span></label><input id="gameMusicVolume" class="volume" type="range" min="0" max="100" value="100" aria-label="Volum muzik"></div><button class="btn secondary" id="reloadPuzzle" type="button">PUZZLE BARU</button></div>
+      <div class="wordhead"><h3>PERKATAAN</h3><span class="scoreline">Mata: <strong id="score">0</strong> · <span id="count">0 / 6</span></span></div><div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="words" id="words"></div>
+      <div class="actions"><button class="btn secondary" id="hint">PETUNJUK</button><button class="btn secondary" id="clear">PADAM PILIHAN</button></div>
+      <div class="actions"><button class="btn secondary" id="homeBtn">MENU</button></div>
+    </div>
+  </section>
+  <div class="footer">OH Brunei Word Search · Versi 1.8 Sound Fix · Main secara offline</div>
+</div>
+<div id="winModal" class="modal hidden"><div class="modalbox"><div style="font-size:44px">🏆</div><h2>Tahniah!</h2><p id="winText">Semua perkataan berjaya dijumpai.</p><button class="btn primary full" id="next">MAIN LAGI</button><button class="btn secondary full" id="closeWin">KEMBALI KE MENU</button></div></div>
+
+<script>
+(() => {
+"use strict";
+const BANK = {
+ Brunei:{Mudah:["BRUNEI","BANDAR","TUTONG","TEMBURONG","KAMPONG","SULTAN","MUARA","BELAIT","SERIA","BANGAR","GADONG","KIULAP","JERUDONG","LAMUNIN","RIMBA","BERAKAS","KUALABELAIT","PANAGA","LUMUT","LUMUT","JERUDONGPARK"],Sederhana:["DARUSSALAM","KAMPONGAYER","ISTANA","MASJID","BORNEO","JERUDONG","KUALABELAIT","KAMPONGMASIN","SUNGAIBASAR","PUSATBANDAR","KAMPONGTASEK","TUNGKUM","MENTIRI","MULAUT","KILANAS","LUMUT","PANAGA","SERIA","BANGAR","TUTONG"],Sukar:["DARUSSALAM","JERUDONGPARK","KUALABELAIT","KAMPONGAYER","BRUNEIMUARA","SUNGAIBASAR","PUSATBANDAR","KAMPONGTASEK","SUNGAITILONG","TANJUNGBUNUT","KAMPONGKAPOK","PANTAISERASA","SUNGAIAKAR","TASEKMERIMBUN","BATANGDURI","BUKITSHAHBANDAR"]},
+ Alam:{Mudah:["KUCING","POKOK","SUNGAI","BURUNG","BUNGA","IKAN","AWAN","HUJAN","DAUN","BATU","RUSA","KUPU","SEMUT","KURA","PANTAI","HUTAN","RUMPUT","PASIR","KAYU","API"],Sederhana:["MONYET","PANTAI","HUTAN","GAJAH","ENGGANG","BAKAU","KELIPKELIP","BEKANTAN","RANTING","BUNGAAYA","POKOKNIPAH","AIRTERJUN","PELANGI","GUNUNG","PAYABAKAU","POKOKBESAR","RIMBAHIJAU","AIRTERJUN"],Sukar:["BEKANTAN","ENGGANG","ORANGUTAN","BAKAWALI","KELIPKELIP","HUTANPAYA","POKOKBAKAU","PENYUHIJAU","BURUNGRANGKONG","SUNGAIBRUNEI","POKOKMERANTI","TAMANHUTAN","KUPUKUPU","HUTANTROPika".toUpperCase()]},
+ Kehidupan:{Mudah:["NASI","SUSU","BUKU","RUMAH","IBU","AYAH","KOPI","ROTI","PASAR","MEJA","KASUT","BAJU","BOLA","KAIN","PINTU","LAMPU","KELUARGA","KAWAN","JIRAN","PAGI"],Sederhana:["AMBUIYAT","KELUARGA","SEKOLAH","KENDURI","PERAHU","SEJAHTERA","KAINSONGKET","SAHABAT","JIRAN","BASIKAL","KESIHATAN","PERMAINAN","KAMPUNG","HARIJADI","BERKUMPUL"],Sukar:["KUIHMOR","PENYIRAM","KENDURI","SEJAHTERA","PERAHU","KAINSONGKET","PERSAHABATAN","PERPUSTAKAAN","TANGGUNGJAWAB","KESELAMATAN","KEKELUARGAAN","PERSEKOLAHAN","KEBERSIHAN"]},
+ "Sayur-sayuran":{Mudah:["BAYAM","SAWI","TIMUN","KOBIS","LABU","BENDI","PERIA","LOBAK","KACANG","TOMATO","KELADI","KAILAN","SALAD","JAGUNG","PETOLA","TERUNG","KANGKUNG","SELADA","KACANGBOTOR"],Sederhana:["KANGKUNG","TERUNG","TOMATO","KACANGPANJANG","PETOLA","DAUNBAWANG","UBIKELADI","UBIKENTANG","KEMBANGKOL","KACANGBOTOR","PUCUKMANIS","PUCUKPISANG","SAWIPUTIH","LOBAKPUTIH","DAUNKETUMBAR"],Sukar:["KEMBANGKOL","UBIKENTANG","UBIKELADI","DAUNBAWANG","KACANGPANJANG","KACANGBOTOR","PUCUKMANIS","PUCUKPISANG","SAWIPUTIH","LOBAKMERAH","LOBAKPUTIH","DAUNKETUMBAR","KACANGBUNCIS"]},
+ "Makanan Brunei":{Mudah:["TAPAI","CUCUR","KUIH","KATOK","KELUPIS","PULUT","AMBAL","NASI","SOTO","KURMA","ROTI","KOPI","TEH","SATAY","PENYARAM","KUIHMOR","KUIHCINCIN","KUIHJALA","PAIS"],Sederhana:["NASIKATOK","HATIBUYAH","KUIHMOR","KUIHCINCIN","PENYARAM","AMBUIYAT","KUIHJALA","NASIARUK","KELUPIS","PULUTPANGGANG","KUIHULAT","KUIHKOCEK","SOTOAYAM","DAGINGRENDANG","IKANPANGGANG"],Sukar:["PULUTPANGGANG","KUIHJALA","KUIHULAT","KELUPIS","NASIARUK","HATIBUYAH","KUIHCINCIN","KUIHMOR","KUIHKOCEK","AMBUIYAT","SAGUKELAPA","DAGINGRENDANG","IKANPANGGANG"]},
+ Pekerjaan:{Mudah:["GURU","DOKTOR","POLIS","CHEF","PETANI","BOMBA","ASKAR","HAKIM","PILOT","BIDAN","POSMEN","PENJAHIT","NELAYAN","PEMANDU","JURUTERA","PEKEBUN","PENIAGA"],Sederhana:["PEMANDU","NELAYAN","PEKERJA","JURUTERA","JURURAWAT","ARKITEK","PENIAGA","MEKANIK","PEGUAM","AKAUNTAN","PENYELIDIK","PENTERJEMAH","PENGURUS","JURUTEKNIK","PEGAWAI"],Sukar:["ARKITEK","PENIAGA","PENYELIDIK","MEKANIK","PEGUAM","AKAUNTAN","JURUTERA","JURURAWAT","PENTERJEMAH","AHLIKIMIA","JURUAUDIT","PENGATURCARA","AHLIKOMPUTER"]},
+ "Daerah Brunei":{Mudah:["BELAIT","TUTONG","TEMBURONG","BRUNEIMUARA","MUARA","SERIA","BANGAR","GADONG","KIULAP","RIMBA","BERAKAS","PANAGA","LUMUT","KUALABELAIT"],Sederhana:["KUALABELAIT","BANGAR","TUTONG","SERIA","MUARA","GADONG","TEMBURONG","BELAIT","BRUNEIMUARA","JERUDONG","LAMUNIN","KILANAS","SUNGAILIANG","PANTAISERASA"],Sukar:["TEMBURONG","KUALABELAIT","KAMPONGAYER","BRUNEIMUARA","LAMUNIN","KILANAS","SUNGAILIANG","KAMPONGMASIN","TANJUNGBUNUT","BATANGDURI","BUKITSHAHBANDAR"]},
+ "Masjid Brunei":{Mudah:["OMARALI","JAMEASR","ASR","MASJID","SULTAN","BOLKIAH","SOAS","JAME","KIARONG","SERIA","BELAIT","KAMPONGAYER"],Sederhana:["ASHSHALIHEEN","JAMALULALAM","JAMEASR","OMARALI","SULTANBOLKIAH","KIARONG","SERIA","KUALABELAIT","MOHAMMADJAMALULALAM","SOAS"],Sukar:["SULTANBOLKIAH","ASHSHALIHEEN","JAMALULALAM","KAMPONGAYER","OMARALI","JAMEASR","MASJIDKIARONG","MASJIDSOAS","MOHAMMADJAMALULALAM"]},
+ "Buah-buahan":{Mudah:["PISANG","MANGGA","EPAL","OREN","NENAS","BETIK","JAMBU","DURIAN","RAMBUTAN","MELON","TEMBIKAI","ANGGUR","LIMAU","KELAPA","CEMPEDAK","NANGKA","MANGGIS","LANGSAT"],Sederhana:["RAMBUTAN","CEMPEDAK","MANGGIS","LANGSAT","DURIAN","NANGKA","BELIMBING","KEDONDONG","PULASAN","JAMBUAIR","JAMBUBATU","BUAHNAGA","KUNDANG","KUINI","DURIANBELANDA"],Sukar:["DURIANBELANDA","BELIMBINGBESI","JAMBUAIR","JAMBUBATU","KEDONDONG","KELAPASAWIT","BUAHNAGA","BUAHKUNDANG","PULASAN","CEMPEDAK","MANGGIS","RAMBUTAN"]},
+ Haiwan:{Mudah:["KUCING","ANJING","ARNAB","KUDA","LEMBU","KAMBING","AYAM","ITIK","IKAN","GAJAH","TIKUS","ULAR","KATAK","RUSA","MONYET","HARIMAU"],Sederhana:["BEKANTAN","ENGGANG","ORANGUTAN","PENYU","BUAYA","KELAWAR","TENGGILING","LANDak".toUpperCase(),"MERAK","HELANG","KURA-KURA".replaceAll("-",""),"TUPAI","BERUANG","BADAK"],Sukar:["ORANGUTAN","TENGGILING","KELAWAR","LANDak".toUpperCase(),"BURUNGRANGKONG","PENYUHIJAU","BUAYAMUARA","HARIMAUMALAYA","BERUANGMADU","KURA-KURA".replaceAll("-",""),"MUSANGPANDAN"]},
+ "Budaya Brunei":{Mudah:["ADAT","GENDANG","SILAT","TARIAN","SONGKET","DODOL","KAMPONG","BAJU","KOPIAH","TAMU","KENDURI","RENDANG"],Sederhana:["KAINSONGKET","ADATISTIADAT","GULINTANGAN","HADRAH","BERSANDING","MAJLIS","PANTUN","DIKIR","KOMPANG","TARIANZAPIN","SAMBUTAN"],Sukar:["ADATISTIADAT","GULINTANGAN","TARIANZAPIN","KAINSONGKET","PERKAHWINAN","ISTIADATDIRAJA","MAJLISDIRAJA","SENIBUDAYA"]},
+ Sukan:{Mudah:["BOLA","LARI","RENANG","BADMINTON","BASIKAL","GOLF","TENIS","RAGBI","SILAT","BOWLING","SEPAK","JOGING"],Sederhana:["BADMINTON","BOLASEPAK","BOLAJARING","PINGPONG","MEMANAH","BERBASIKAL","RENANG","OLAHRAGA","MARATON","TAEKWONDO","KARATE"],Sukar:["BOLASEPAK","BOLAJARING","OLAHRAGA","BERBASIKAL","PINGPONG","TAEKWONDO","SUKANASIA","KEJOHANAN","PERLAWANAN"]},
+ Pengangkutan:{Mudah:["KERETA","BAS","TEKSI","MOTOR","KAPAL","BOT","FERI","BASIKAL","LORI","VAN","JETI","JALAN"],Sederhana:["KAPALTERBANG","MOTOSIKAL","PENGANGKUTAN","KERETAPI","BASSEKOLAH","BOTLAJU","KAPALFERY","LALUANRAYA","JAMBATAN"],Sukar:["PENGANGKUTAN","KAPALTERBANG","MOTOSIKAL","PENGANGKUTANAWAM","LALUANRAYA","JAMBATANTUTONG","KENDERAANBERAT"]},
+ Sekolah:{Mudah:["BUKU","PEN","PENSEL","MEJA","KELAS","GURU","MURID","PADAM","PEMADAM","BEG","KERTAS","PAPAN"],Sederhana:["PERPUSTAKAAN","MATEMATIK","SAINS","SEJARAH","GEOGRAFI","KARANGAN","PEPERIKSAAN","TUISYEN","KOKURIKULUM"],Sukar:["KOKURIKULUM","PEPERIKSAAN","PERPUSTAKAAN","PENDIDIKAN","PENGETAHUAN","KEMAHIRAN","PENGAJARAN","PEMBELAJARAN"]},
+ Rumah:{Mudah:["SOFA","MEJA","KERUSI","PINTU","TINGKAP","LAMPU","KATIL","DAPUR","KIPAS","TIKAR","ALMARI","BANTAL"],Sederhana:["PETISEJUK","MESINCuci".toUpperCase(),"PENYAPU","PENYODOK","TELEVISYEN","BILIKTIDUR","RUANGTAMU","BILIKMANDI","PINGGAN","MANGKUK"],Sukar:["PENYAMANUDARA","MESINCANGKUK","MESINBASUH","PETISEJUK","TELEVISYEN","RUANGMAKAN","BILIKTIDUR","PERABOTRUMAH"]},
+ "Laut dan Sungai":{Mudah:["LAUT","SUNGAI","PANTAI","OMBAK","PASIR","IKAN","BOT","KETAM","UDANG","SIPUT","KARANG","PULAU"],Sederhana:["POKOKBAKAU","AIRPASANG","AIRsurut".toUpperCase(),"TERUMBUKARANG","IKANBILIS","IKANKELI","MUARASUNGAI","PANTAIMUARA","PULAUBERAMBANG"],Sukar:["TERUMBUKARANG","PULAUberambang".toUpperCase(),"EKOSISTEMLAUT","HUTANBAKAU","MUARASUNGAI","PANTAIJERUDONG","KUALASUNGAI","HIDUPANMARIN"]},
+ Pakaian:{Mudah:["BAJU","SELUAR","KAIN","KASUT","TOPI","STOKIN","TUDUNG","KOPIAH","JUBAH","KEMEJA","SKIRT"],Sederhana:["BAJUMELAYU","KAINSONGKET","BAJUKURUNG","SELUARJEANS","KASUTSEKOLAH","KAINPELEKAT","KOPIAH","SELUARPANJANG"],Sukar:["BAJUMELAYU","KAINSONGKET","BAJUKURUNG","PAKAIANTRADISI","SELUARPANJANG","KASUTSEKOLAH","KAINPELEKAT"]},
+ "Alat dan Teknologi":{Mudah:["TELEFON","KAMERA","RADIO","KOMPUTER","TABLET","MOUSE","KABEL","SKRIN","MESIN","JAM","PENCETAK"],Sederhana:["PAPANKUNCI","PEMBESARSUARA","TELEFONPINTAR","KOMPUTER","PENCETAK","PENGIMBAS","PENGECAS","KALKULATOR","MIKROFON"],Sukar:["TELEFONPINTAR","PAPANKUNCI","PEMBESARSUARA","PENGIMBAS","PENGECAS","PERISIAN","PERKAKASAN","TEKNOLOGIMAKLUMAT"]}
+};
+const SIZE=14, $=id=>document.getElementById(id), HISTORY_KEY="ohws_v16_word_history";
+let board=[], placements=[], found=new Set(), score=readSavedScore(), currentWords=[], selection=[], pointerDown=false, activePointer=null, lastPointerIndex=null, hintIndex=0, category="Brunei", level="Mudah", audioCtx=null, masterGain=null, musicTimer=null, musicStep=0;
+$("score").textContent=score;
+function readSavedScore(){try{return Number(localStorage.getItem("ohws_score")||0)||0;}catch(_){return 0;}}
+function saveScore(v){try{localStorage.setItem("ohws_score",String(v));}catch(_){}}
+function readHistory(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||"{}");}catch(_){return {};}}
+function writeHistory(h){try{localStorage.setItem(HISTORY_KEY,JSON.stringify(h));}catch(_){}}
+function shuffle(a){const out=[...a];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
+function chooseWords(pool,key){
+ const unique=[...new Set(pool.filter(w=>w && w.length<=SIZE && /^[A-Z]+$/.test(w)))];
+ const history=readHistory(), used=history[key]||[];
+ let fresh=shuffle(unique.filter(w=>!used.includes(w)));
+ if(fresh.length<8){const leastRecent=unique.filter(w=>!fresh.includes(w)).sort((a,b)=>used.indexOf(a)-used.indexOf(b));fresh=fresh.concat(leastRecent.slice(0,8-fresh.length));}
+ const chosen=fresh.slice(0,8);history[key]=used.concat(chosen).slice(-unique.length);writeHistory(history);return chosen;
+}
+// Version 1.8: original, brighter and more audible ambient melody; no copied game soundtrack.
+const chords=[[130.81,164.81,196.00],[110.00,146.83,174.61],[123.47,155.56,185.00],[98.00,130.81,164.81]];
+const melody=[392.00,329.63,293.66,329.63,261.63,293.66,329.63,246.94,293.66,261.63,220.00,246.94];
+let musicVolume=1;
+function tone(freq,start,duration,volume,type="sine"){if(!audioCtx||!masterGain)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,start);o.connect(g);g.connect(masterGain);g.gain.setValueAtTime(0.0001,start);g.gain.linearRampToValueAtTime(volume,start+0.18);g.gain.setValueAtTime(volume,start+Math.max(0.22,duration-0.7));g.gain.exponentialRampToValueAtTime(0.0001,start+duration);o.start(start);o.stop(start+duration+.04);}
+function playMusicPhrase(){if(!audioCtx)return;const now=audioCtx.currentTime+0.12,chord=chords[musicStep%chords.length];chord.forEach((f,i)=>tone(f,now,10,[0.15,0.105,0.075][i],"sine"));const base=(musicStep*2)%melody.length;tone(melody[base],now+0.8,3.8,0.085,"sine");tone(melody[(base+3)%melody.length],now+4.2,3.4,0.065,"sine");tone(melody[(base+6)%melody.length],now+6.8,2.8,0.055,"sine");musicStep++;}
+function setMusicVolume(v){musicVolume=Math.max(0,Math.min(1,Number(v)/100));if(masterGain)masterGain.gain.setTargetAtTime(musicVolume,audioCtx.currentTime,0.08);$("musicVolume").value=String(Math.round(musicVolume*100));$("gameMusicVolume").value=String(Math.round(musicVolume*100));}
+function startCalmMusic(){if(musicTimer||!($("calmSound").checked||$("gameCalmSound").checked))return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();const begin=()=>{if(!audioCtx||musicTimer)return;masterGain=audioCtx.createGain();masterGain.gain.value=musicVolume;masterGain.connect(audioCtx.destination);playMusicPhrase();musicTimer=setInterval(playMusicPhrase,10000);};if(audioCtx.state==="suspended"){audioCtx.resume().then(begin).catch(()=>{});}else{begin();}}catch(_){musicTimer=null;}}
+function stopCalmMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}if(audioCtx){try{audioCtx.close();}catch(_){}}audioCtx=null;masterGain=null;musicStep=0;}
+function syncCalmMusic(){const on=$("calmSound").checked||$("gameCalmSound").checked;$("soundStatus").textContent=on?"ON":"OFF";if(on)startCalmMusic();else stopCalmMusic();}
+$("musicVolume").addEventListener("input",e=>setMusicVolume(e.target.value));
+$("gameMusicVolume").addEventListener("input",e=>setMusicVolume(e.target.value));
+function applyBoardStyle(){const g=$("grid");g.classList.remove("blue","mint","lavender","peach","cream");g.classList.add($("boardColor").value);document.body.classList.toggle("eye-mode",$("eyeMode").checked);}
+$("boardColor").onchange=applyBoardStyle;$("eyeMode").onchange=applyBoardStyle;
+$("calmSound").onchange=()=>{$("gameCalmSound").checked=$("calmSound").checked;syncCalmMusic();};
+$("gameCalmSound").onchange=()=>{$("calmSound").checked=$("gameCalmSound").checked;syncCalmMusic();};
+$("saved").textContent="Rekod mata disimpan pada telefon ini. Mata terkumpul: "+score;
+const dirs=[[0,1],[1,0],[0,-1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
+function makePuzzle(){category=$("category").value;level=$("level").value;currentWords=chooseWords(BANK[category][level],category+"|"+level);board=Array.from({length:SIZE},()=>Array(SIZE).fill(""));placements=[];currentWords.forEach(word=>{let placed=false,attempts=0;while(!placed&&attempts++<1200){const allowed=level==="Mudah"?dirs.slice(0,2):(level==="Sederhana"?dirs.slice(0,6):dirs);const [dr,dc]=allowed[Math.floor(Math.random()*allowed.length)],r=Math.floor(Math.random()*SIZE),c=Math.floor(Math.random()*SIZE),er=r+dr*(word.length-1),ec=c+dc*(word.length-1);if(er<0||er>=SIZE||ec<0||ec>=SIZE)continue;let ok=true;for(let i=0;i<word.length;i++){const x=board[r+dr*i][c+dc*i];if(x&&x!==word[i]){ok=false;break;}}if(!ok)continue;const cells=[];for(let i=0;i<word.length;i++){const rr=r+dr*i,cc=c+dc*i;board[rr][cc]=word[i];cells.push(rr*SIZE+cc);}placements.push({word,cells});placed=true;}});for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++)if(!board[r][c])board[r][c]="ABCDEFGHIJKLMNOPQRSTUVWXYZ"[Math.floor(Math.random()*26)];found.clear();selection=[];pointerDown=false;activePointer=null;hintIndex=0;render();}
+function render(){const grid=$("grid");applyBoardStyle();grid.innerHTML="";for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++){const idx=r*SIZE+c,cell=document.createElement("button");cell.type="button";cell.className="cell";cell.textContent=board[r][c];cell.dataset.index=idx;cell.setAttribute("aria-label",board[r][c]);grid.appendChild(cell);}$("words").innerHTML="";currentWords.forEach(w=>{const el=document.createElement("span");el.className="word"+(found.has(w)?" done":"");el.textContent=w;$("words").appendChild(el);});$("count").textContent=found.size+" / "+currentWords.length;$("bar").style.width=(found.size/currentWords.length*100)+"%";updateCellClasses();}
+function updateCellClasses(){const grid=$("grid");grid.querySelectorAll(".cell").forEach(cell=>{const idx=Number(cell.dataset.index);cell.classList.toggle("selected",selection.includes(idx));cell.classList.toggle("found",placements.some(p=>found.has(p.word)&&p.cells.includes(idx)));});}
+function getIndex(e){const el=document.elementFromPoint(e.clientX,e.clientY);const cell=el&&el.closest?el.closest(".cell"):null;return cell&&$("grid").contains(cell)?Number(cell.dataset.index):null;}
+function lineBetween(a,b){const ar=Math.floor(a/SIZE),ac=a%SIZE,br=Math.floor(b/SIZE),bc=b%SIZE,dr=br-ar,dc=bc-ac;if(dr===0&&dc===0)return[a];if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc)))return[];const sr=Math.sign(dr),sc=Math.sign(dc),n=Math.max(Math.abs(dr),Math.abs(dc)),out=[];for(let i=0;i<=n;i++)out.push((ar+sr*i)*SIZE+(ac+sc*i));return out;}
+// Unlock audio from the user's first touch; success sounds work even when background music is OFF.
+function unlockGameAudio(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});}catch(_){}}
+function playUiTone(freq,delay=0,duration=0.16,volume=0.075){if(!audioCtx)return;try{const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+delay;o.type="sine";o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(volume,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+duration);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+duration+0.02);}catch(_){}}
+function playFoundChime(){unlockGameAudio();if(!audioCtx)return;playUiTone(659.25,0,0.24,0.12);playUiTone(783.99,0.11,0.27,0.11);playUiTone(987.77,0.22,0.42,0.10);}
+function finishSelection(){if(selection.length<2){selection=[];updateCellClasses();return;}const str=selection.map(i=>board[Math.floor(i/SIZE)][i%SIZE]).join(""),rev=str.split("").reverse().join(""),match=currentWords.find(w=>!found.has(w)&&(w===str||w===rev));if(match){found.add(match);playFoundChime();score+=10;saveScore(score);$("score").textContent=score;render();if(found.size===currentWords.length){score+=20;saveScore(score);$("score").textContent=score;$("winText").textContent="Anda menemui semua "+currentWords.length+" perkataan dan mendapat bonus 20 mata!";setTimeout(()=>$("winModal").classList.remove("hidden"),350);}}else{selection=[];updateCellClasses();}}
+function startPointer(e){const cell=e.target.closest&&e.target.closest(".cell");if(!cell||!("grid"&&$("grid").contains(cell)))return;e.preventDefault();unlockGameAudio();playUiTone(520,0,0.07,0.035);pointerDown=true;activePointer=e.pointerId;lastPointerIndex=Number(cell.dataset.index);selection=[lastPointerIndex];try{$("grid").setPointerCapture(e.pointerId);}catch(_){}updateCellClasses();}
+function movePointer(e){if(!pointerDown||e.pointerId!==activePointer)return;const idx=getIndex(e);if(idx===null)return;lastPointerIndex=idx;const line=lineBetween(selection[0],idx);if(line.length){selection=line;updateCellClasses();}}
+function endPointer(e){if(!pointerDown||e.pointerId!==activePointer)return;e.preventDefault();const idx=getIndex(e);const finalIndex=idx===null?lastPointerIndex:idx;if(finalIndex!==null){const line=lineBetween(selection[0],finalIndex);if(line.length)selection=line;}pointerDown=false;activePointer=null;lastPointerIndex=null;finishSelection();}
+$("grid").addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".cell"))e.preventDefault();});
+$("grid").addEventListener("pointerdown",startPointer);$("grid").addEventListener("pointermove",movePointer);$("grid").addEventListener("pointerup",endPointer);$("grid").addEventListener("pointercancel",e=>{if(e.pointerId===activePointer){pointerDown=false;activePointer=null;lastPointerIndex=null;selection=[];updateCellClasses();}});
+$("start").addEventListener("click",()=>{$("home").classList.add("hidden");$("game").classList.remove("hidden");$("gameCalmSound").checked=$("calmSound").checked;syncCalmMusic();makePuzzle();});
+$("clear").addEventListener("click",()=>{selection=[];updateCellClasses();});
+$("hint").addEventListener("click",()=>{const remaining=placements.filter(p=>!found.has(p.word));if(!remaining.length)return;const p=remaining[hintIndex%remaining.length];hintIndex++;selection=[p.cells[0],p.cells[p.cells.length-1]];updateCellClasses();setTimeout(()=>{selection=[];updateCellClasses();},1800);});
+$("reloadPuzzle").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();makePuzzle();});
+$("homeBtn").addEventListener("click",()=>{$("game").classList.add("hidden");$("home").classList.remove("hidden");$("saved").textContent="Rekod mata disimpan pada telefon ini. Mata terkumpul: "+score;});
+$("next").addEventListener("click",()=>{$("winModal").classList.add("hidden");makePuzzle();});
+$("closeWin").addEventListener("click",()=>{$("winModal").classList.add("hidden");$("game").classList.add("hidden");$("home").classList.remove("hidden");});
+})();
+</script>
+</body>
+</html>
 button,select{font:inherit}
 button{cursor:pointer}
 .app{max-width:680px;min-height:100vh;margin:auto;padding:18px 16px 32px}
