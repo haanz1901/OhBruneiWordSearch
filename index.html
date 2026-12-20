@@ -108,6 +108,11 @@ body.eye-mode{--paper:#e9f0e9;--ink:#243329}.eye-mode .cell{background:#f0f5ec;c
 .music-player{display:block;width:100%;height:112px;border:0;border-radius:9px;background:#071626}
 .music-player.hidden{display:none!important}
 
+
+.music-above-grid{margin:0 0 8px}
+.music-above-grid .music-drawer{margin-top:0}
+.music-above-grid .music-player{height:104px;max-height:104px}
+
 </style>
 </head>
 <body>
@@ -133,13 +138,7 @@ body.eye-mode{--paper:#e9f0e9;--ink:#243329}.eye-mode .cell{background:#f0f5ec;c
   </section>
 
   <section id="game" class="hidden">
-    <div class="panel gridwrap"><div class="grid" id="grid" aria-label="Kotak carian perkataan"></div></div>
-    <div class="panel game-controls">
-      <div class="game-toolbar"><div class="sound-controls"><label class="toggle"><input type="checkbox" id="gameCalmSound"> Muzik tenang <span id="soundStatus">OFF</span></label><input id="gameMusicVolume" class="volume" type="range" min="0" max="100" value="100" aria-label="Volum muzik"></div><button class="btn secondary" id="reloadPuzzle" type="button">PUZZLE BARU</button></div>
-      <div class="wordhead"><h3>PERKATAAN</h3><span class="scoreline">Mata: <strong id="score">0</strong> · <span id="count">0 / 8</span></span></div><div class="progress"><div class="bar" id="bar"></div></div>
-      <div class="words" id="words"></div>
-      <div class="actions"><button class="btn secondary" id="hint">PETUNJUK</button><button class="btn secondary" id="clear">PADAM PILIHAN</button></div>
-      <div class="actions"><button class="btn secondary" id="homeBtn">MENU</button></div>
+    <div class="music-above-grid">
       <details class="music-drawer">
         <summary>🎵 PILIH SOUNDTRACK (pilihan manual)</summary>
         <div class="music-options">
@@ -149,6 +148,14 @@ body.eye-mode{--paper:#e9f0e9;--ink:#243329}.eye-mode .cell{background:#f0f5ec;c
         <p class="music-caption" id="musicCaption">Pilih satu lagu untuk membuka pemain YouTube kecil.</p>
         <iframe id="musicPlayer" class="music-player hidden" title="Pemain soundtrack YouTube" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </details>
+    </div>
+    <div class="panel gridwrap"><div class="grid" id="grid" aria-label="Kotak carian perkataan"></div></div>
+    <div class="panel game-controls">
+      <div class="game-toolbar"><div class="sound-controls"><label class="toggle"><input type="checkbox" id="gameCalmSound"> Muzik tenang <span id="soundStatus">OFF</span></label><input id="gameMusicVolume" class="volume" type="range" min="0" max="100" value="100" aria-label="Volum muzik"></div><button class="btn secondary" id="reloadPuzzle" type="button">PUZZLE BARU</button></div>
+      <div class="wordhead"><h3>PERKATAAN</h3><span class="scoreline">Mata: <strong id="score">0</strong> · <span id="count">0 / 8</span></span></div><div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="words" id="words"></div>
+      <div class="actions"><button class="btn secondary" id="hint">PETUNJUK</button><button class="btn secondary" id="clear">PADAM PILIHAN</button></div>
+      <div class="actions"><button class="btn secondary" id="homeBtn">MENU</button></div>
     </div>
   </section>
   <div class="footer">OH Brunei Word Search · Versi 2.3 · Pilihan soundtrack manual</div>
