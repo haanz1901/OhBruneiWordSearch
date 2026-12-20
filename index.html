@@ -9,6 +9,23 @@
 :root{--navy:#10243b;--navy2:#183653;--teal:#9bd8ff;--teal2:#dff2ff;--ink:#17283b;--muted:#6d7d8d;--paper:#f4f7fa;--white:#fff;--line:#e4ebf1;--gold:#ffc857}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+
+/* OH Brunei signature navy introduction screen */
+body.home-screen{background:linear-gradient(155deg,#071a2d 0%,#102b49 58%,#183e61 100%);color:#f4f8ff;min-height:100vh}
+body.home-screen .app{min-height:100vh}
+body.home-screen #home.welcome{background:linear-gradient(145deg,#102b49 0%,#163b5d 100%);border:1px solid #315575;box-shadow:0 14px 38px #020b16aa;color:#f4f8ff}
+body.home-screen #home h2{color:#fff}
+body.home-screen #home>p{color:#d5e4f1}
+body.home-screen #home .note{color:#bfd3e5}
+body.home-screen #home label{color:#d7e6f3}
+body.home-screen #home .intro-tips{background:#eaf5ff;border-color:#c5e3fa;color:#29445e}
+body.home-screen #home .intro-tips strong{color:#102b49}
+body.home-screen #home .settings{background:#0b223a;border:1px solid #315575}
+body.home-screen #home select{background:#f8fbff;color:#10243b;border-color:#8caac4}
+body.home-screen #home .logo{background:#9bd8ff;color:#10243b}
+body.home-screen #home #start{background:#9bd8ff;color:#08233d;box-shadow:0 5px 16px #020b1644}
+body.home-screen .footer{color:#b6cadd}
+
 button,select{font:inherit}
 button{cursor:pointer}
 .app{max-width:680px;min-height:100vh;margin:auto;padding:18px 16px 32px}
@@ -121,6 +138,7 @@ body.eye-mode{--paper:#e9f0e9;--ink:#243329}.eye-mode .cell{background:#f0f5ec;c
 <script>
 (() => {
 "use strict";
+document.body.classList.add("home-screen");
 const BANK = {
  Brunei:{Mudah:["BRUNEI","BANDAR","TUTONG","TEMBURONG","KAMPONG","SULTAN","MUARA","BELAIT","SERIA","BANGAR","GADONG","KIULAP","JERUDONG","LAMUNIN","RIMBA","BERAKAS","KUALABELAIT","PANAGA","LUMUT","LUMUT","JERUDONGPARK"],Sederhana:["DARUSSALAM","KAMPONGAYER","ISTANA","MASJID","BORNEO","JERUDONG","KUALABELAIT","KAMPONGMASIN","SUNGAIBASAR","PUSATBANDAR","KAMPONGTASEK","TUNGKUM","MENTIRI","MULAUT","KILANAS","LUMUT","PANAGA","SERIA","BANGAR","TUTONG"],Sukar:["DARUSSALAM","JERUDONGPARK","KUALABELAIT","KAMPONGAYER","BRUNEIMUARA","SUNGAIBASAR","PUSATBANDAR","KAMPONGTASEK","SUNGAITILONG","TANJUNGBUNUT","KAMPONGKAPOK","PANTAISERASA","SUNGAIAKAR","TASEKMERIMBUN","BATANGDURI","BUKITSHAHBANDAR"]},
  Alam:{Mudah:["KUCING","POKOK","SUNGAI","BURUNG","BUNGA","IKAN","AWAN","HUJAN","DAUN","BATU","RUSA","KUPU","SEMUT","KURA","PANTAI","HUTAN","RUMPUT","PASIR","KAYU","API"],Sederhana:["MONYET","PANTAI","HUTAN","GAJAH","ENGGANG","BAKAU","KELIPKELIP","BEKANTAN","RANTING","BUNGAAYA","POKOKNIPAH","AIRTERJUN","PELANGI","GUNUNG","PAYABAKAU","POKOKBESAR","RIMBAHIJAU","AIRTERJUN"],Sukar:["BEKANTAN","ENGGANG","ORANGUTAN","BAKAWALI","KELIPKELIP","HUTANPAYA","POKOKBAKAU","PENYUHIJAU","BURUNGRANGKONG","SUNGAIBRUNEI","POKOKMERANTI","TAMANHUTAN","KUPUKUPU","HUTANTROPika".toUpperCase()]},
@@ -189,13 +207,13 @@ function movePointer(e){if(!pointerDown||e.pointerId!==activePointer)return;cons
 function endPointer(e){if(!pointerDown||e.pointerId!==activePointer)return;e.preventDefault();const idx=getIndex(e);const finalIndex=idx===null?lastPointerIndex:idx;if(finalIndex!==null){const line=lineBetween(selection[0],finalIndex);if(line.length)selection=line;}pointerDown=false;activePointer=null;lastPointerIndex=null;finishSelection();}
 $("grid").addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".cell"))e.preventDefault();});
 $("grid").addEventListener("pointerdown",startPointer);$("grid").addEventListener("pointermove",movePointer);$("grid").addEventListener("pointerup",endPointer);$("grid").addEventListener("pointercancel",e=>{if(e.pointerId===activePointer){pointerDown=false;activePointer=null;lastPointerIndex=null;selection=[];updateCellClasses();}});
-$("start").addEventListener("click",()=>{$("home").classList.add("hidden");$("game").classList.remove("hidden");$("gameCalmSound").checked=$("calmSound").checked;syncCalmMusic();makePuzzle();});
+$("start").addEventListener("click",()=>{document.body.classList.remove("home-screen");$("home").classList.add("hidden");$("game").classList.remove("hidden");$("gameCalmSound").checked=$("calmSound").checked;syncCalmMusic();makePuzzle();});
 $("clear").addEventListener("click",()=>{selection=[];updateCellClasses();});
 $("hint").addEventListener("click",()=>{const remaining=placements.filter(p=>!found.has(p.word));if(!remaining.length)return;const p=remaining[hintIndex%remaining.length];hintIndex++;hintCells=[...p.cells];selection=[];updateCellClasses();setTimeout(()=>{hintCells=[];updateCellClasses();},6500);});
 $("reloadPuzzle").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();makePuzzle();});
-$("homeBtn").addEventListener("click",()=>{$("game").classList.add("hidden");$("home").classList.remove("hidden");$("saved").textContent="Rekod mata disimpan pada telefon ini. Mata terkumpul: "+score;});
+$("homeBtn").addEventListener("click",()=>{document.body.classList.add("home-screen");$("game").classList.add("hidden");$("home").classList.remove("hidden");$("saved").textContent="Rekod mata disimpan pada telefon ini. Mata terkumpul: "+score;});
 $("next").addEventListener("click",()=>{$("winModal").classList.add("hidden");makePuzzle();});
-$("closeWin").addEventListener("click",()=>{$("winModal").classList.add("hidden");$("game").classList.add("hidden");$("home").classList.remove("hidden");});
+$("closeWin").addEventListener("click",()=>{document.body.classList.add("home-screen");$("winModal").classList.add("hidden");$("game").classList.add("hidden");$("home").classList.remove("hidden");});
 })();
 </script>
 </body>
