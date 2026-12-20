@@ -161,7 +161,7 @@ body.eye-mode{--paper:#e9f0e9;--ink:#243329}.eye-mode .cell{background:#f0f5ec;c
           <button class="btn secondary music-choice" type="button" data-video="coAgg6cGii8" data-title="Witness to Time">Witness to Time</button>
         </div>
         <p class="music-caption" id="musicCaption">Pilih satu lagu untuk membuka pemain YouTube kecil.</p>
-        <iframe id="musicPlayer" class="music-player hidden" title="Pemain soundtrack YouTube" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <iframe id="musicPlayer" class="music-player hidden" title="Pemain soundtrack YouTube" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </details>
     </div>
   </section>
@@ -250,10 +250,10 @@ $("next").addEventListener("click",()=>{$("winModal").classList.add("hidden");ma
 $("closeWin").addEventListener("click",()=>{document.body.classList.add("home-screen");$("winModal").classList.add("hidden");$("game").classList.add("hidden");$("home").classList.remove("hidden");});
 document.querySelectorAll(".music-choice").forEach(button=>button.addEventListener("click",()=>{
  const player=$("musicPlayer"),video=button.dataset.video,title=button.dataset.title;
- player.src="https://www.youtube-nocookie.com/embed/"+video+"?playsinline=1&rel=0";
+ player.src="https://www.youtube.com/embed/"+video+"?autoplay=1&playsinline=1&controls=1&rel=0";
  player.title=title+" - YouTube soundtrack";
  player.classList.remove("hidden");
- $("musicCaption").textContent="Pilihan: "+title+" · Tekan Play pada pemain untuk mula. Tiada autoplay.";
+ $("musicCaption").textContent="Sedang memuatkan: "+title+" · Muzik dimainkan dalam permainan.";
 }));
 })();
 </script>
