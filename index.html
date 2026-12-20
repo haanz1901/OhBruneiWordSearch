@@ -35,14 +35,14 @@ select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;b
 .cell{aspect-ratio:1;border:1px solid #e4ebf1;background:#f8fafc;border-radius:7px;display:grid;place-items:center;font-weight:850;font-size:clamp(15px,4.7vw,22px);color:var(--navy);padding:0;touch-action:none}
 .cell.selected{background:#b8eee6;border-color:#20b8a6}
 .cell.found{background:#a9dcff;color:#10243b;border-color:#62b9f5;box-shadow:inset 0 0 0 1px #62b9f5}
-.cell.hint{outline:3px solid var(--gold);outline-offset:-3px}
+.cell.hint{background:#12385f!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:2px solid #071a2d!important;outline:3px solid #0b2745;outline-offset:-3px;box-shadow:0 0 0 3px #0b274544}
 .wordhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .wordhead h3{font-size:15px;margin:0;color:var(--navy)}
 .words{display:flex;flex-wrap:wrap;gap:8px}
 .word{padding:8px 11px;border-radius:30px;background:#f0f4f7;color:#31485e;font-size:13px;font-weight:750;letter-spacing:.4px}
 .word.done{text-decoration:line-through;background:var(--teal2);color:#08796e}
 .actions{display:flex;gap:8px;margin-top:13px}.actions button{flex:1}
-.note{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0}
+.note{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0}\n.soundtrack-list{display:grid;gap:10px;margin:0 0 14px}.track{border:1px solid #d9e5ef;border-radius:14px;padding:10px;background:linear-gradient(135deg,#10243b,#183653);color:#f4f8ff}.track h4{margin:0 0 3px;font-size:13px}.track p{margin:0 0 8px;color:#c5d9ec;font-size:11px}.track iframe{display:block;width:100%;aspect-ratio:16/9;max-height:170px;border:0;border-radius:9px;background:#071626}
 .message{font-size:13px;color:#08796e;font-weight:700;min-height:19px;margin-top:8px;text-align:center}
 .footer{text-align:center;color:#94a2ae;font-size:11px;margin:18px 0}
 .modal{position:fixed;inset:0;background:#081827aa;display:grid;place-items:center;padding:20px;z-index:5}
@@ -107,14 +107,14 @@ body.eye-mode{--paper:#e9f0e9;--ink:#243329}.eye-mode .cell{background:#f0f5ec;c
   <section id="game" class="hidden">
     <div class="panel gridwrap"><div class="grid" id="grid" aria-label="Kotak carian perkataan"></div></div>
     <div class="panel game-controls">
-      <div class="game-toolbar"><div class="sound-controls"><label class="toggle"><input type="checkbox" id="gameCalmSound"> Muzik tenang <span id="soundStatus">OFF</span></label><input id="gameMusicVolume" class="volume" type="range" min="0" max="100" value="100" aria-label="Volum muzik"></div><button class="btn secondary" id="reloadPuzzle" type="button">PUZZLE BARU</button></div>
+      <div class="soundtrack-list" aria-label="Pilih soundtrack secara manual"><div class="track"><h4>🎵 Late Night Melancholy</h4><p>Rude Boy &amp; White Cherry · Tekan Play untuk memainkan lagu ini.</p><iframe src="https://www.youtube-nocookie.com/embed/RxglYGHuqFc?playsinline=1&amp;rel=0" title="Late Night Melancholy - Rude Boy and White Cherry" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="track"><h4>🎵 Witness to Time</h4><p>DTuned · Tekan Play untuk memainkan lagu ini. Pilih sendiri; tiada lagu dimainkan secara automatik.</p><iframe src="https://www.youtube-nocookie.com/embed/coAgg6cGii8?playsinline=1&amp;rel=0" title="Witness to Time - DTuned" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>\n      <div class="game-toolbar"><div class="sound-controls"><label class="toggle"><input type="checkbox" id="gameCalmSound"> Muzik tenang <span id="soundStatus">OFF</span></label><input id="gameMusicVolume" class="volume" type="range" min="0" max="100" value="100" aria-label="Volum muzik"></div><button class="btn secondary" id="reloadPuzzle" type="button">PUZZLE BARU</button></div>
       <div class="wordhead"><h3>PERKATAAN</h3><span class="scoreline">Mata: <strong id="score">0</strong> · <span id="count">0 / 8</span></span></div><div class="progress"><div class="bar" id="bar"></div></div>
       <div class="words" id="words"></div>
       <div class="actions"><button class="btn secondary" id="hint">PETUNJUK</button><button class="btn secondary" id="clear">PADAM PILIHAN</button></div>
       <div class="actions"><button class="btn secondary" id="homeBtn">MENU</button></div>
     </div>
   </section>
-  <div class="footer">OH Brunei Word Search · Versi 1.8 Sound Fix · Main secara offline</div>
+  <div class="footer">OH Brunei Word Search · Versi 2.3 · Pilihan soundtrack manual</div>
 </div>
 <div id="winModal" class="modal hidden"><div class="modalbox"><div style="font-size:44px">🏆</div><h2>Tahniah!</h2><p id="winText">Semua perkataan berjaya dijumpai.</p><button class="btn primary full" id="next">MAIN LAGI</button><button class="btn secondary full" id="closeWin">KEMBALI KE MENU</button></div></div>
 
@@ -142,7 +142,7 @@ const BANK = {
  "Alat dan Teknologi":{Mudah:["TELEFON","KAMERA","RADIO","KOMPUTER","TABLET","MOUSE","KABEL","SKRIN","MESIN","JAM","PENCETAK"],Sederhana:["PAPANKUNCI","PEMBESARSUARA","TELEFONPINTAR","KOMPUTER","PENCETAK","PENGIMBAS","PENGECAS","KALKULATOR","MIKROFON"],Sukar:["TELEFONPINTAR","PAPANKUNCI","PEMBESARSUARA","PENGIMBAS","PENGECAS","PERISIAN","PERKAKASAN","TEKNOLOGIMAKLUMAT"]}
 };
 const SIZE=14, $=id=>document.getElementById(id), HISTORY_KEY="ohws_v16_word_history";
-let board=[], placements=[], found=new Set(), score=readSavedScore(), currentWords=[], selection=[], pointerDown=false, activePointer=null, lastPointerIndex=null, hintIndex=0, category="Brunei", level="Mudah", audioCtx=null, masterGain=null, musicTimer=null, musicStep=0;
+let board=[], placements=[], found=new Set(), score=readSavedScore(), currentWords=[], selection=[], hintCells=[], pointerDown=false, activePointer=null, lastPointerIndex=null, hintIndex=0, category="Brunei", level="Mudah", audioCtx=null, masterGain=null, musicTimer=null, musicStep=0;
 $("score").textContent=score;
 function readSavedScore(){try{return Number(localStorage.getItem("ohws_score")||0)||0;}catch(_){return 0;}}
 function saveScore(v){try{localStorage.setItem("ohws_score",String(v));}catch(_){}}
@@ -174,9 +174,9 @@ $("calmSound").onchange=()=>{$("gameCalmSound").checked=$("calmSound").checked;s
 $("gameCalmSound").onchange=()=>{$("calmSound").checked=$("gameCalmSound").checked;syncCalmMusic();};
 $("saved").textContent="Rekod mata disimpan pada telefon ini. Mata terkumpul: "+score;
 const dirs=[[0,1],[1,0],[0,-1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
-function makePuzzle(){category=$("category").value;level=$("level").value;currentWords=chooseWords(BANK[category][level],category+"|"+level);board=Array.from({length:SIZE},()=>Array(SIZE).fill(""));placements=[];currentWords.forEach(word=>{let placed=false,attempts=0;while(!placed&&attempts++<1200){const allowed=level==="Mudah"?dirs.slice(0,2):(level==="Sederhana"?dirs.slice(0,6):dirs);const [dr,dc]=allowed[Math.floor(Math.random()*allowed.length)],r=Math.floor(Math.random()*SIZE),c=Math.floor(Math.random()*SIZE),er=r+dr*(word.length-1),ec=c+dc*(word.length-1);if(er<0||er>=SIZE||ec<0||ec>=SIZE)continue;let ok=true;for(let i=0;i<word.length;i++){const x=board[r+dr*i][c+dc*i];if(x&&x!==word[i]){ok=false;break;}}if(!ok)continue;const cells=[];for(let i=0;i<word.length;i++){const rr=r+dr*i,cc=c+dc*i;board[rr][cc]=word[i];cells.push(rr*SIZE+cc);}placements.push({word,cells});placed=true;}});for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++)if(!board[r][c])board[r][c]="ABCDEFGHIJKLMNOPQRSTUVWXYZ"[Math.floor(Math.random()*26)];found.clear();selection=[];pointerDown=false;activePointer=null;hintIndex=0;render();}
+function makePuzzle(){category=$("category").value;level=$("level").value;currentWords=chooseWords(BANK[category][level],category+"|"+level);board=Array.from({length:SIZE},()=>Array(SIZE).fill(""));placements=[];currentWords.forEach(word=>{let placed=false,attempts=0;while(!placed&&attempts++<1200){const allowed=level==="Mudah"?dirs.slice(0,2):(level==="Sederhana"?dirs.slice(0,6):dirs);const [dr,dc]=allowed[Math.floor(Math.random()*allowed.length)],r=Math.floor(Math.random()*SIZE),c=Math.floor(Math.random()*SIZE),er=r+dr*(word.length-1),ec=c+dc*(word.length-1);if(er<0||er>=SIZE||ec<0||ec>=SIZE)continue;let ok=true;for(let i=0;i<word.length;i++){const x=board[r+dr*i][c+dc*i];if(x&&x!==word[i]){ok=false;break;}}if(!ok)continue;const cells=[];for(let i=0;i<word.length;i++){const rr=r+dr*i,cc=c+dc*i;board[rr][cc]=word[i];cells.push(rr*SIZE+cc);}placements.push({word,cells});placed=true;}});for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++)if(!board[r][c])board[r][c]="ABCDEFGHIJKLMNOPQRSTUVWXYZ"[Math.floor(Math.random()*26)];found.clear();selection=[];hintCells=[];pointerDown=false;activePointer=null;hintIndex=0;render();}
 function render(){const grid=$("grid");applyBoardStyle();grid.innerHTML="";for(let r=0;r<SIZE;r++)for(let c=0;c<SIZE;c++){const idx=r*SIZE+c,cell=document.createElement("button");cell.type="button";cell.className="cell";cell.textContent=board[r][c];cell.dataset.index=idx;cell.setAttribute("aria-label",board[r][c]);grid.appendChild(cell);}$("words").innerHTML="";currentWords.forEach(w=>{const el=document.createElement("span");el.className="word"+(found.has(w)?" done":"");el.textContent=w;$("words").appendChild(el);});$("count").textContent=found.size+" / "+currentWords.length;$("bar").style.width=(found.size/currentWords.length*100)+"%";updateCellClasses();}
-function updateCellClasses(){const grid=$("grid");grid.querySelectorAll(".cell").forEach(cell=>{const idx=Number(cell.dataset.index);cell.classList.toggle("selected",selection.includes(idx));cell.classList.toggle("found",placements.some(p=>found.has(p.word)&&p.cells.includes(idx)));});}
+function updateCellClasses(){const grid=$("grid");grid.querySelectorAll(".cell").forEach(cell=>{const idx=Number(cell.dataset.index);cell.classList.toggle("selected",selection.includes(idx));cell.classList.toggle("hint",hintCells.includes(idx));cell.classList.toggle("found",placements.some(p=>found.has(p.word)&&p.cells.includes(idx)));});}
 function getIndex(e){const el=document.elementFromPoint(e.clientX,e.clientY);const cell=el&&el.closest?el.closest(".cell"):null;return cell&&$("grid").contains(cell)?Number(cell.dataset.index):null;}
 function lineBetween(a,b){const ar=Math.floor(a/SIZE),ac=a%SIZE,br=Math.floor(b/SIZE),bc=b%SIZE,dr=br-ar,dc=bc-ac;if(dr===0&&dc===0)return[a];if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc)))return[];const sr=Math.sign(dr),sc=Math.sign(dc),n=Math.max(Math.abs(dr),Math.abs(dc)),out=[];for(let i=0;i<=n;i++)out.push((ar+sr*i)*SIZE+(ac+sc*i));return out;}
 // Unlock audio from the user's first touch; success sounds work even when background music is OFF.
@@ -191,7 +191,7 @@ $("grid").addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".c
 $("grid").addEventListener("pointerdown",startPointer);$("grid").addEventListener("pointermove",movePointer);$("grid").addEventListener("pointerup",endPointer);$("grid").addEventListener("pointercancel",e=>{if(e.pointerId===activePointer){pointerDown=false;activePointer=null;lastPointerIndex=null;selection=[];updateCellClasses();}});
 $("start").addEventListener("click",()=>{$("home").classList.add("hidden");$("game").classList.remove("hidden");$("gameCalmSound").checked=$("calmSound").checked;syncCalmMusic();makePuzzle();});
 $("clear").addEventListener("click",()=>{selection=[];updateCellClasses();});
-$("hint").addEventListener("click",()=>{const remaining=placements.filter(p=>!found.has(p.word));if(!remaining.length)return;const p=remaining[hintIndex%remaining.length];hintIndex++;selection=[p.cells[0],p.cells[p.cells.length-1]];updateCellClasses();setTimeout(()=>{selection=[];updateCellClasses();},1800);});
+$("hint").addEventListener("click",()=>{const remaining=placements.filter(p=>!found.has(p.word));if(!remaining.length)return;const p=remaining[hintIndex%remaining.length];hintIndex++;hintCells=[...p.cells];selection=[];updateCellClasses();setTimeout(()=>{hintCells=[];updateCellClasses();},6500);});
 $("reloadPuzzle").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();makePuzzle();});
 $("homeBtn").addEventListener("click",()=>{$("game").classList.add("hidden");$("home").classList.remove("hidden");$("saved").textContent="Rekod mata disimpan pada telefon ini. Mata terkumpul: "+score;});
 $("next").addEventListener("click",()=>{$("winModal").classList.add("hidden");makePuzzle();});
